@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff6b81,#ff8fa3,#ffc2d1,#ffe5ec);
+    background-size:400% 400%;
+    animation:bg 10s infinite alternate;
+}
+
+@keyframes bg{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+.heart{
+    font-size:90px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    margin-top:20px;
+    font-size:45px;
+    text-shadow:0 0 15px white;
+}
+
+#typing{
+    margin-top:25px;
+    font-size:24px;
+    width:80%;
+    margin-left:auto;
+    margin-right:auto;
+    min-height:80px;
+}
+
+.count{
+    margin-top:30px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.sparkle{
+    position:absolute;
+    color:white;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="heart">❤️</div>
+
+<h1>Just For You</h1>
+
+<div id="typing"></div>
+
+<div class="count">
+Next page in <span id="timer">8</span> seconds...
+</div>
+
+</div>
+
+<script>
+
+let message="Every heartbeat reminds me of you. You make my world brighter, happier, and more beautiful. This surprise is made especially for you ❤️";
+
+let i=0;
+
+function typing(){
+
+if(i<message.length){
+
+document.getElementById("typing").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(typing,45);
+
+}
+
+}
+
+typing();
+
+function sparkle(){
+
+let s=document.createElement("div");
+
+s.className="sparkle";
+
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.fontSize=(15+Math.random()*20)+"px";
+
+s.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+
+s.remove();
+
+},6000);
+
+}
+
+setInterval(sparkle,150);
+
+let time=8;
+
+let countdown=setInterval(function(){
+
+time--;
+
+document.getElementById("timer").innerHTML=time;
+
+if(time==0){
+
+clearInterval(countdown);
+
+window.location.href="story.html";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

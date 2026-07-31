@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Reasons I Love You ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:80%;
+max-width:800px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 0 30px rgba(255,255,255,.3);
+z-index:2;
+}
+
+h1{
+font-size:45px;
+margin-bottom:25px;
+}
+
+#reason{
+font-size:28px;
+min-height:80px;
+font-weight:bold;
+animation:fade .8s;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+color:#ff3366;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.8);}
+to{opacity:1;transform:scale(1);}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>❤️ Reasons Why I Love You ❤️</h1>
+
+<div id="reason"></div>
+
+<button onclick="location.href='letter.html'">
+Love Letter 💌
+</button>
+
+</div>
+
+<script>
+
+const reasons=[
+"❤️ Your beautiful smile",
+"❤️ Your lovely eyes",
+"❤️ Your caring heart",
+"❤️ Your sweet voice",
+"❤️ Your kindness",
+"❤️ Your honesty",
+"❤️ Your support",
+"❤️ Your laughter",
+"❤️ Your intelligence",
+"❤️ The way you understand me",
+"❤️ Your hugs",
+"❤️ Your positivity",
+"❤️ The happiness you bring",
+"❤️ Every memory with you",
+"❤️ Your cute expressions",
+"❤️ Your confidence",
+"❤️ The way you inspire me",
+"❤️ Your beautiful soul",
+"❤️ You make me a better person",
+"❤️ Because you are YOU ❤️"
+];
+
+let i=0;
+
+function showReason(){
+
+document.getElementById("reason").innerHTML=reasons[i];
+
+i++;
+
+if(i>=reasons.length){
+i=0;
+}
+
+}
+
+showReason();
+
+setInterval(showReason,2500);
+
+function hearts(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},8000);
+
+}
+
+setInterval(hearts,250);
+
+</script>
+
+</body>
+</html>

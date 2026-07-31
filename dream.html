@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Future ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff4d6d,#ff758c,#ff9aa2,#ffd6e0);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:90%;
+max-width:800px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+border-radius:25px;
+padding:40px;
+text-align:center;
+color:white;
+box-shadow:0 0 30px rgba(255,255,255,.3);
+z-index:2;
+animation:fade 2s;
+}
+
+h1{
+font-size:50px;
+margin-bottom:30px;
+text-shadow:0 0 15px white;
+}
+
+.dream{
+font-size:28px;
+margin:20px;
+opacity:0;
+animation:show 1s forwards;
+}
+
+.dream:nth-child(2){animation-delay:1s;}
+.dream:nth-child(3){animation-delay:2s;}
+.dream:nth-child(4){animation-delay:3s;}
+.dream:nth-child(5){animation-delay:4s;}
+.dream:nth-child(6){animation-delay:5s;}
+
+button{
+margin-top:35px;
+padding:15px 40px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff3366;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px white;
+}
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(.5);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) scale(1.4);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️ Our Future Dreams ❤️</h1>
+
+<div class="dream">🏡 Build our dream home together</div>
+
+<div class="dream">✈️ Travel around the world</div>
+
+<div class="dream">🌅 Watch every sunset together</div>
+
+<div class="dream">🎂 Celebrate every birthday together</div>
+
+<div class="dream">👫 Grow old together with love</div>
+
+<button onclick="location.href='proposal.html'">
+The Big Question 💍
+</button>
+
+</div>
+
+<script>
+
+function hearts(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*35)+"px";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},8000);
+
+}
+
+setInterval(hearts,250);
+
+</script>
+
+</body>
+</html>

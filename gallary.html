@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Gallery ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd6e0);
+    overflow-x:hidden;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin:30px;
+    font-size:50px;
+    text-shadow:0 0 15px white;
+}
+
+.gallery{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding-bottom:40px;
+}
+
+.gallery img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:15px;
+    border:4px solid white;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 0 20px rgba(255,255,255,.5);
+}
+
+.gallery img:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px white;
+}
+
+.preview{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.preview img{
+    width:80%;
+    max-width:700px;
+    border-radius:15px;
+    border:5px solid white;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:35px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+.next{
+    display:block;
+    margin:30px auto;
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff3366;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.next:hover{
+    transform:scale(1.1);
+}
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>❤️ Our Beautiful Gallery ❤️</h1>
+
+<div class="gallery">
+
+<img src="photo 1.jpeg" onclick="show(this.src)">
+<img src="photo2.jpeg" onclick="show(this.src)">
+<img src="photo3.jpeg" onclick="show(this.src)">
+<img src="photo4.jpeg" onclick="show(this.src)">
+<img src="photo5.jpeg" onclick="show(this.src)">
+<img src="photo6.jpeg" onclick="show(this.src)">
+<img src="photo7.jpeg" onclick="show(this.src)">
+<img src="photo8.jpeg" onclick="show(this.src)">
+
+</div>
+
+<button class="next" onclick="location.href='reson.html'">
+Next ❤️
+</button>
+
+<div class="preview" id="preview">
+
+<span class="close" onclick="hide()">&times;</span>
+
+<img id="big">
+
+</div>
+
+<script>
+
+function show(src){
+
+document.getElementById("preview").style.display="flex";
+
+document.getElementById("big").src=src;
+
+}
+
+function hide(){
+
+document.getElementById("preview").style.display="none";
+
+}
+
+function heart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},8000);
+
+}
+
+setInterval(heart,250);
+
+</script>
+
+</body>
+</html>

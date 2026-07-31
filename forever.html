@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff3366,#ff5e8a,#ff8fab,#ffd6e0);
+text-align:center;
+}
+
+.container{
+z-index:2;
+color:white;
+animation:fadeIn 2s;
+}
+
+h1{
+font-size:70px;
+text-shadow:0 0 25px white;
+animation:pulse 1.5s infinite;
+}
+
+p{
+font-size:28px;
+margin-top:20px;
+line-height:1.8;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+animation:float 6s linear infinite;
+}
+
+.balloon{
+position:absolute;
+bottom:-150px;
+font-size:55px;
+animation:balloon 10s linear infinite;
+}
+
+.confetti{
+position:absolute;
+top:-20px;
+font-size:18px;
+animation:confetti 5s linear infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@keyframes balloon{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-130vh);
+}
+}
+
+@keyframes confetti{
+0%{
+transform:translateY(0) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ She Said YES! ❤️</h1>
+
+<p>
+
+Today is the happiest day of my life.
+
+<br><br>
+
+Thank you for accepting my love.
+
+<br><br>
+
+I promise to always respect you,
+
+care for you,
+
+support you,
+
+and stand by your side.
+
+<br><br>
+
+💖 I Love You Forever 💖
+
+</p>
+
+</div>
+
+<script>
+
+function hearts(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*35)+"px";
+
+h.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),8000);
+
+}
+
+setInterval(hearts,250);
+
+function balloons(){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+const arr=["🎈","🎈","🎈","💖"];
+
+b.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDuration=(8+Math.random()*5)+"s";
+
+document.body.appendChild(b);
+
+setTimeout(()=>b.remove(),13000);
+
+}
+
+setInterval(balloons,700);
+
+function confetti(){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+const arr=["🎉","✨","🎊","💖","🌸"];
+
+c.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),6000);
+
+}
+
+setInterval(confetti,120);
+
+</script>
+<audio autoplay loop controls>
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+</body>
+</html>

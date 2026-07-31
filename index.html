@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758c,#ff99ac,#ffccd5);
+    background-size:400% 400%;
+    animation:bg 10s infinite alternate;
+}
+
+@keyframes bg{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:2;
+    animation:fadeIn 2s;
+}
+
+h1{
+    font-size:65px;
+    text-shadow:0 0 20px white;
+}
+
+p{
+    font-size:25px;
+    margin-top:20px;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:white;
+    color:#ff3366;
+    transition:.4s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:red;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) scale(.5);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh) scale(1.5);
+opacity:0;
+}
+
+}
+
+.bigHeart{
+font-size:90px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="bigHeart">❤️</div>
+
+<h1>Hi My Love</h1>
+
+<p>
+I have something very special for you...
+</p>
+
+<button onclick="nextPage()">
+Open My Heart ❤️
+</button>
+
+</div>
+
+<script>
+
+function nextPage(){
+
+window.location.href="surpise.html";
+
+}
+
+function hearts(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*40)+"px";
+
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+setInterval(hearts,300);
+
+</script>
+
+</body>
+</html>
